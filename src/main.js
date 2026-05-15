@@ -9,8 +9,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'Eventflow API is running.' });
 });
 
-mongoose
-  .connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('Successfully connected to MongoDB Atlas');
     app.listen(process.env.PORT, () => {
